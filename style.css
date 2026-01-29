@@ -1,0 +1,530 @@
+:root {
+    --bg-black: #000000;
+    --spotify-green: #1db954;
+    --spotify-white: #ffffff;
+    --spotify-grey: #b3b3b3;
+    --nav-height: 60px;
+    --font-main: 'Montserrat', sans-serif;
+    --font-hand: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--spotify-white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    /* Fondo animado sutil */
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --- LAYOUT HERO --- */
+.hero-section {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Efecto de partículas o luz */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(29, 185, 84, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    filter: blur(50px);
+    z-index: -1;
+    animation: floatOrb 10s infinite alternate;
+}
+
+@keyframes floatOrb {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(100px, 50px);
+    }
+}
+
+.main-content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1200px;
+    width: 100%;
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+/* --- PLAYER CARD --- */
+.player-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cover-wrapper {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.cover-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+.cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+}
+
+.song-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.text-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.song-info h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--spotify-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-info h3 {
+    font-size: 0.95rem;
+    color: var(--spotify-grey);
+    font-weight: 500;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+.like-icon {
+    flex-shrink: 0;
+}
+
+.like-icon span {
+    color: var(--spotify-green);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 0 5px rgba(29, 185, 84, 0.4));
+}
+
+.like-icon span:hover {
+    transform: scale(1.2);
+}
+
+/* Controls */
+.controls-wrapper {
+    width: 100%;
+}
+
+.progress-bar {
+    height: 5px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--spotify-white);
+    border-radius: 10px;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.progress-bar:hover .progress-fill {
+    background-color: var(--spotify-green);
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    color: var(--spotify-white);
+    transform: scale(1.1);
+}
+
+.control-btn.play-main {
+    background-color: var(--spotify-white);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.control-btn.play-main:hover {
+    background-color: var(--spotify-green);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(29, 185, 84, 0.4);
+}
+
+.control-btn.play-main span {
+    font-size: 2.5rem;
+}
+
+/* --- TRACK LIST --- */
+.track-list-wrapper {
+    flex: 1;
+    min-width: 300px;
+    max-width: 650px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.list-header h4 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    font-weight: 800;
+    color: var(--spotify-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Scrollbar */
+.track-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.track-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.track-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.track-item.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.track-item.active .track-title,
+.track-item.active .track-num {
+    color: var(--spotify-green);
+    font-weight: 700;
+}
+
+.track-num {
+    font-size: 0.9rem;
+    color: var(--spotify-grey);
+    width: 30px;
+    text-align: center;
+    margin-right: 15px;
+}
+
+.track-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.track-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--spotify-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-desc {
+    font-size: 0.8rem;
+    color: var(--spotify-grey);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scroll-indicator {
+    margin-top: 30px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* --- LETTER SECTION (MEJORADA Y ADAPTADA) --- */
+.letter-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Un overlay suave */
+    background: radial-gradient(circle at center, rgba(30, 30, 30, 0.4) 0%, transparent 100%);
+}
+
+.letter-container {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    perspective: 1000px;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sello de lacre simulado */
+.letter-seal {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    background: #c62828;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 4px solid #8e0000;
+}
+
+.letter-seal span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 36px;
+}
+
+.letter-content {
+    background: #fdfbf7;
+    /* Papel crema muy elegante */
+    padding: 90px 70px 70px 70px;
+    color: #333;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    position: relative;
+    font-family: var(--font-hand);
+    /* Fondo con líneas sutiles */
+    background-image:
+        linear-gradient(#e8e8e8 1px, transparent 1px);
+    background-size: 100% 35px;
+    /* Altura de la línea */
+    border-bottom: 5px solid #eaeaea;
+    /* Efecto de grosor de papel */
+}
+
+/* Borde decorativo */
+.letter-content::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.handwritten-text {
+    font-size: 1.8rem;
+    line-height: 35px;
+    /* Debe coincidir con background-size */
+    margin-bottom: 50px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-top: 40px;
+    color: #444;
+    transform: rotate(-3deg);
+}
+
+footer {
+    padding: 50px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    background-color: #050505;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .main-content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .player-card {
+        max-width: 100%;
+    }
+
+    .track-list-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .letter-section {
+        padding: 60px 15px;
+    }
+
+    .letter-content {
+        padding: 70px 25px 40px 25px;
+    }
+
+    .handwritten-text {
+        font-size: 1.4rem;
+        line-height: 35px;
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HERO / PLAYER SECTION -->
+    <section id="home" class="hero-section">
+        <div class="main-content-wrapper">
+
+            <!-- TARJETA DEL REPRODUCTOR -->
+            <div class="player-card">
+                <div class="cover-wrapper">
+                    <img id="cover-image" src="" alt="Portada">
+                </div>
+
+                <div class="song-info">
+                    <div class="text-info">
+                        <h2 id="song-title">Cargando...</h2>
+                        <h3 id="song-desc">...</h3>
+                    </div>
+                    <div class="like-icon">
+                        <span class="material-icons-round active">favorite</span>
+                    </div>
+                </div>
+
+                <div class="controls-wrapper">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="control-btn small"><span class="material-icons-round">shuffle</span></button>
+                        <button id="prev-btn" class="control-btn"><span
+                                class="material-icons-round">skip_previous</span></button>
+                        <button id="play-btn" class="control-btn play-main"><span class="material-icons-round"
+                                id="play-icon">play_circle_filled</span></button>
+                        <button id="next-btn" class="control-btn"><span
+                                class="material-icons-round">skip_next</span></button>
+                        <button class="control-btn small"><span class="material-icons-round">repeat</span></button>
+                    </div>
+                </div>
+                <audio id="audio-player" src=""></audio>
+            </div>
+
+            <!-- LISTA DE CANCIONES -->
+            <div class="track-list-wrapper">
+                <div class="list-header">
+                    <h4>Playlist de lo que me haces sentir</h4>
+                </div>
+                <div id="track-list-container" class="track-list">
+                    <!-- Se llena con JS -->
+                </div>
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+            <p>Más abajo mi amor 👇</p>
+            <span class="material-icons-round">keyboard_arrow_down</span>
+        </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="letter" class="letter-section">
+        <div class="letter-container">
+            <div class="letter-seal"><span class="material-icons-round">favorite</span></div>
+            <div class="letter-content">
+                <div id="letter-content" class="handwritten-text"></div>
+                <div class="signature">
+                    <p id="my-name">Tu novia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Siempre serás mi lugar favorito en el mundo.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
